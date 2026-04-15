@@ -58,6 +58,7 @@ impl Evaluator {
             ("flush", PrimFn::Flush),  // Flush stdout
             ("readLine", PrimFn::ReadLine), ("read_line", PrimFn::ReadLine),
             ("readKey", PrimFn::ReadKey), ("read_key", PrimFn::ReadKey),  // Read single key
+            ("readKeyTimeout", PrimFn::ReadKeyTimeout), ("read_key_timeout", PrimFn::ReadKeyTimeout),  // Read key with ms timeout
             ("readFile", PrimFn::ReadFile), ("writeFile", PrimFn::WriteFile),
             ("readBytes", PrimFn::ReadBytes), ("⧏", PrimFn::ReadBytes),
             ("writeBytes", PrimFn::WriteBytes), ("⧐", PrimFn::WriteBytes),
@@ -645,7 +646,7 @@ fn tensor_to_string(t: &Tensor) -> Option<String> {
 fn prim_arity(prim: PrimFn) -> usize {
     match prim {
         PrimFn::Neg | PrimFn::Abs | PrimFn::Not | PrimFn::Exp | PrimFn::Ln | PrimFn::Sqrt | PrimFn::Sin | PrimFn::Cos | PrimFn::Tan | PrimFn::Floor | PrimFn::Ceil | PrimFn::Round | PrimFn::Sum | PrimFn::Prod | PrimFn::Len | PrimFn::Shape | PrimFn::Reverse | PrimFn::Transpose | PrimFn::Norm | PrimFn::ToInt | PrimFn::ToFloat | PrimFn::ToBool | PrimFn::ToChar | PrimFn::ParseInt | PrimFn::ParseFloat | PrimFn::Iota | PrimFn::ToString | PrimFn::Chars => 1,
-        PrimFn::Print | PrimFn::Write | PrimFn::ReadLine | PrimFn::ReadKey | PrimFn::ReadFile | PrimFn::Sleep => 1,
+        PrimFn::Print | PrimFn::Write | PrimFn::ReadLine | PrimFn::ReadKey | PrimFn::ReadKeyTimeout | PrimFn::ReadFile | PrimFn::Sleep => 1,
         PrimFn::Flush | PrimFn::RawModeEnter | PrimFn::RawModeExit => 1,  // Terminal control (take unit)
         PrimFn::FromChars => 1,  // [n]Char → String
         PrimFn::Lines | PrimFn::Words | PrimFn::Bytes => 1,  // String splitting (unary)

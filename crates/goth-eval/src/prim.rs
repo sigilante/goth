@@ -261,6 +261,45 @@ pub fn apply_prim(prim: PrimFn, args: Vec<Value>) -> EvalResult<Value> {
                 Err(e) => Err(EvalError::IoError(e.to_string())),
             }
         }
+        PrimFn::ReadKeyTimeout => {
+            // Read a single byte from stdin with millisecond timeout.
+            // Returns ⟨⊤, keycode⟩ if a key arrives within the timeout,
+            // ⟨⊥, 0⟩ if the timeout elapses first. Requires raw mode to
+            // be set (via rawModeEnter) for unbuffered single-byte reads.
+            if args.len() != 1 { return Err(EvalError::ArityMismatch { expected: 1, got: args.len() }); }
+            let timeout_ms = match &args[0] {
+                Value::Int(n) => {
+                    // Clamp negative to 0 (non-blocking poll); saturate large to i32::MAX.
+                    if *n < 0 { 0 } else if *n > i32::MAX as i128 { i32::MAX } else { *n as i32 }
+                }
+                _ => return Err(EvalError::type_error("Int", &args[0])),
+            };
+            #[cfg(unix)]
+            {
+                use std::os::unix::io::AsRawFd;
+                use std::io::Read;
+                let fd = std::io::stdin().as_raw_fd();
+                let mut pfd = libc::pollfd { fd, events: libc::POLLIN, revents: 0 };
+                let rc = unsafe { libc::poll(&mut pfd, 1, timeout_ms) };
+                if rc < 0 {
+                    return Err(EvalError::IoError("poll failed".to_string()));
+                }
+                if rc == 0 {
+                    // Timeout: return ⟨⊥, 0⟩
+                    return Ok(Value::tuple(vec![Value::Bool(false), Value::Int(0)]));
+                }
+                let mut buf = [0u8; 1];
+                match std::io::stdin().lock().read_exact(&mut buf) {
+                    Ok(_) => Ok(Value::tuple(vec![Value::Bool(true), Value::Int(buf[0] as i128)])),
+                    Err(e) => Err(EvalError::IoError(e.to_string())),
+                }
+            }
+            #[cfg(not(unix))]
+            {
+                let _ = timeout_ms;
+                Err(EvalError::not_implemented("readKeyTimeout only supported on Unix"))
+            }
+        }
         PrimFn::RawModeEnter => {
             #[cfg(unix)]
             {
