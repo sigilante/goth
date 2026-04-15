@@ -2097,4 +2097,27 @@ mod tests {
         ]);
         assert!(e.eval(&Expr::app(Expr::name("eigvecs"), mat)).is_err());
     }
+
+    // readKeyTimeout: error-path tests only. The success/timeout paths
+    // depend on stdin state and belong in an interactive/integration suite.
+    #[test]
+    fn test_read_key_timeout_arity_zero() {
+        let result = crate::prim::apply_prim(PrimFn::ReadKeyTimeout, vec![]);
+        assert!(matches!(result, Err(EvalError::ArityMismatch { expected: 1, got: 0 })));
+    }
+
+    #[test]
+    fn test_read_key_timeout_arity_two() {
+        let result = crate::prim::apply_prim(
+            PrimFn::ReadKeyTimeout,
+            vec![Value::Int(100), Value::Int(200)],
+        );
+        assert!(matches!(result, Err(EvalError::ArityMismatch { expected: 1, got: 2 })));
+    }
+
+    #[test]
+    fn test_read_key_timeout_rejects_non_int() {
+        let result = crate::prim::apply_prim(PrimFn::ReadKeyTimeout, vec![Value::Bool(true)]);
+        assert!(matches!(result, Err(EvalError::TypeError { expected: "Int", .. })));
+    }
 }

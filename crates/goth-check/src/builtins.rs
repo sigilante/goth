@@ -758,10 +758,12 @@ pub fn primitive_type(name: &str) -> Option<Type> {
             Some(Type::func(Type::unit(), Type::Prim(PrimType::Int)))
         }
         "readKeyTimeout" => {
-            // Int → ⟨Bool, Int⟩  ◇io
+            // Int → ⟨Bool, Int⟩
             // Argument: timeout in milliseconds (>= 0).
             // Result: option-encoded ⟨⊤, keycode⟩ on input, ⟨⊥, 0⟩ on timeout.
-            // Effect annotation is aspirational — parsed but not enforced in v0.2.
+            // Conceptually ◇io; no structural effect annotation because
+            // ◇ in function-box middle lines is not currently accepted by
+            // the parser (see PR discussion for minimal reproducer).
             Some(Type::func(
                 Type::Prim(PrimType::Int),
                 Type::tuple(vec![Type::Prim(PrimType::Bool), Type::Prim(PrimType::Int)]),
