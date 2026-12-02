@@ -254,7 +254,7 @@ square 5
 **ASCII alternatives:**
 ```goth
 /- square : F -> F
-\- _0 × _0
+_/ _0 × _0
 ```
 
 **Multi-line declarations:**
@@ -330,7 +330,7 @@ abs(-10)      # Absolute value: 10
 ```
 
 **ASCII alternatives:**
-- `≠` or `!=` or `/=` for inequality
+- `≠` or `/=` for inequality
 - `≥` or `>=` for greater-or-equal
 - `≤` or `<=` for less-or-equal
 
@@ -351,9 +351,9 @@ abs(-10)      # Absolute value: 10
 ```
 
 **ASCII alternatives:**
-- `∧` or `&&` or `and`
-- `∨` or `||` or `or`
-- `¬` or `!` or `not`
+- `∧` or `&&`
+- `∨` or `||`
+- `¬` or `!` (also `not` as a prefix function: `not ⊤`)
 
 ### Tensor Operations
 
@@ -367,7 +367,7 @@ abs(-10)      # Absolute value: 10
 ```
 
 **Unicode:** `↦`  
-**ASCII:** `-:` or `map`
+**ASCII:** `-:`
 
 **Filter (select elements matching predicate):**
 ```goth
@@ -379,7 +379,7 @@ abs(-10)      # Absolute value: 10
 ```
 
 **Unicode:** `▸`  
-**ASCII:** `|>` or `filter`
+**ASCII:** `|>_`
 
 **Zip (pair corresponding elements):**
 ```goth
@@ -388,7 +388,7 @@ abs(-10)      # Absolute value: 10
 ```
 
 **Unicode:** `⊗`  
-**ASCII:** `*:` or `zip`
+**ASCII:** `*:`
 
 **Concat (join arrays):**
 ```goth
@@ -409,7 +409,7 @@ h 5
 ```
 
 **Unicode:** `∘`  
-**ASCII:** `.:` or `.`
+**ASCII:** `.:`
 
 ### Postfix Reduction Operators
 
@@ -447,7 +447,7 @@ h 5
 ```
 
 **Unicode:** `⍀`  
-**ASCII:** `\/` or `scan`
+**ASCII:** `\/`
 
 **Combining operations:**
 ```goth
@@ -1259,7 +1259,7 @@ print("Hello, world!")
 ```
 
 **Unicode:** `▷`
-**ASCII:** `|>`
+**ASCII:** `>!`
 
 **Read bytes from file:**
 ```goth
@@ -1277,7 +1277,7 @@ writeBytes [0, 255] "/tmp/bin" # ASCII fallback
 
 **Read from file:**
 ```goth
-◁ "/tmp/input.txt"
+"/tmp/input.txt" ◁ ()      # infix; ASCII <!. Or: readFile "/tmp/input.txt"
 # Returns: file contents as String
 ```
 

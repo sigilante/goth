@@ -58,7 +58,7 @@ See [`examples/README.md`](./examples/README.md) for a full listing organized by
 
 ### Compiler
 
-The compiler is based on LLVM.  It is still somewhat experimental and may not support all language features.  Feel free to file bug reports.
+**Shelved.** The LLVM/MLIR compiler (`gothic`) is not built by the current tree: the `gothic` binary and the `goth-mir`, `goth-mlir` and `goth-llvm` crates are commented out in `crates/goth-cli/Cargo.toml`. The commands below describe how it worked when it was built.
 
 ```sh
 # Compile to native executable
@@ -78,7 +78,7 @@ The compiler is based on LLVM.  It is still somewhat experimental and may not su
 # Unit tests
 cargo test
 
-# Integration tests (interpreter + compiler)
+# Integration tests (interpreter + compiler; the compiler is shelved)
 cd .. && bash tests/self_compile_test.sh
 ```
 
@@ -119,7 +119,7 @@ The language is not particularly efficient to execute, but it is designed to be 
 
 ### In Progress
 
-- Type checker (in place but not hooked up)
+- Type checker (runs with `goth -c`; off by default)
 - Static type inference
 - Type error messages
 

@@ -17,7 +17,7 @@ members = [
 version = "0.2.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/goth-lang/goth"
+repository = "https://github.com/sigilante/goth"
 
 [workspace.dependencies]
 thiserror = "2.0"

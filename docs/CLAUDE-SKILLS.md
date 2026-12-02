@@ -424,7 +424,7 @@ Built-in operators (not standalone functions):
 | Product | `Π` | `*/` | `Π [1,2,3,4,5]` → `120` |
 | Compose | `∘` | `.:` | `f ∘ g` (f after g) |
 | Bind | `⤇` | `=>>` | Monadic bind |
-| Write | `▷` | `\|>` | `"hello" ▷ stdout` or `"data" ▷ "/tmp/out.txt"` |
+| Write | `▷` | `>!` | `"hello" ▷ stdout` or `"data" ▷ "/tmp/out.txt"` |
 
 **Fold** is a 3-argument curried function: `fold f acc arr`. The function `f` takes `(accumulator, element)` and returns the new accumulator. Inside the fold lambda, `₁` = accumulator, `₀` = current element.
 

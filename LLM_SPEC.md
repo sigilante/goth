@@ -56,7 +56,7 @@ Equality:     =  (value)  ≡/==  (structural)  ≣/===  (referential, reserved)
 Logical:      ∧  ∨  ¬            (or &&  ||  !)
 Bitwise:      bitand  bitor  ⊻/bitxor  shl  shr
 Map:          arr ↦ λ→ body      (or arr -: \-> body)
-Filter:       arr ▸ λ→ body      (or arr |> \-> body)
+Filter:       arr ▸ λ→ body      (or arr |>_ \-> body)
 Fold:         ⌿ (λ→ λ→ ₁+₀) 0 arr  (or fold f acc arr)
 Sum:          Σ arr              (or +/ arr)
 Product:      Π arr              (or */ arr)
@@ -255,10 +255,11 @@ Implementation notes:
 |---------|-------|
 | `λ→` | `\->` |
 | `╭─` | `/-` |
-| `╰─` | `\-` |
+| `│` | `|_` |
+| `╰─` | `_/` |
 | `←` | `<-` |
 | `↦` | `-:` |
-| `▸` | `\|>` |
+| `▸` | `\|>_` |
 | `Σ` | `+/` |
 | `Π` | `*/` |
 | `×` | `*` |
@@ -266,7 +267,7 @@ Implementation notes:
 | `≥` | `>=` |
 | `≠` | `/=` |
 | `≡` | `==` |
-| `≣` | `===` |
+| `≣` | `===` (reserved; currently evaluates to its left operand) |
 | `%` | `mod` |
 | `∧` | `&&` |
 | `∨` | `\|\|` |
@@ -277,8 +278,8 @@ Implementation notes:
 | `ι` | `iota` |
 | `⧺` | `strConcat` |
 | `⊕` | `concat` |
-| `⍉` | `transpose` |
-| `·` | `dot` |
+| `⍉` | `transpose` (prefix function: `transpose m`) |
+| `·` | `dot` (prefix function: `dot u v`) |
 | `±` | `+-` |
 | `⌿` | `fold` |
 | `⊻` | `bitxor` |
