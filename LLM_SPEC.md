@@ -267,7 +267,7 @@ Implementation notes:
 | `≥` | `>=` |
 | `≠` | `/=` |
 | `≡` | `==` |
-| `≣` | `===` |
+| `≣` | `===` (reserved; currently evaluates to its left operand) |
 | `%` | `mod` |
 | `∧` | `&&` |
 | `∨` | `\|\|` |
@@ -278,8 +278,8 @@ Implementation notes:
 | `ι` | `iota` |
 | `⧺` | `strConcat` |
 | `⊕` | `concat` |
-| `⍉` | `transpose` |
-| `·` | `dot` |
+| `⍉` | `transpose` (prefix function: `transpose m`) |
+| `·` | `dot` (prefix function: `dot u v`) |
 | `±` | `+-` |
 | `⌿` | `fold` |
 | `⊻` | `bitxor` |
