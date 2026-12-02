@@ -154,7 +154,7 @@ Shape variables unify:
 ╰─ body
 ```
 
-ASCII alternative: `/-` for `╭─`, `\-` for `╰─`
+ASCII alternative: `/-` for `╭─`, `|_` for `│`, `_/` for `╰─`
 
 ### Examples
 
@@ -250,21 +250,21 @@ All bitwise operations are curried functions on integer (`ℤ`) values.
 
 | Unicode | ASCII | Operation | Example |
 |---------|-------|-----------|---------|
-| `≡` | `===` | Structural equality | `[1,2] ≡ [1,2]` → `⊤` |
+| `≡` | `==` | Structural equality | `[1,2] ≡ [1,2]` → `⊤` |
 
 ### Array Operations
 
 | Unicode | ASCII | Operation | Example |
 |---------|-------|-----------|---------|
 | `↦` | `-:` | Map | `arr ↦ (λ→ ₀ × 2)` |
-| `▸` | `\|>` | Filter | `arr ▸ (λ→ ₀ > 5)` |
-| `⤇` | `>>=` | Bind (flatmap) | `[1,2] ⤇ (λ→ [₀, ₀×2])` → `[1,2,2,4]` |
+| `▸` | `\|>_` | Filter | `arr ▸ (λ→ ₀ > 5)` |
+| `⤇` | `=>>` | Bind (flatmap) | `[1,2] ⤇ (λ→ [₀, ₀×2])` → `[1,2,2,4]` |
 | `⌿` | `fold` | Fold/reduce | `⌿ (λ→ λ→ ₁ + ₀) 0 [1,2,3]` → `6` |
-| `⍀` | `scan` | Scan (prefix sums) | `⍀ (λ→ λ→ ₁ + ₀) 0 [1,2,3]` → `[1,3,6]` |
+| `⍀` | `\/` | Scan (prefix sums, postfix) | `[1,2,3] ⍀` → `[1,3,6]` |
 | `Σ` | `+/` | Sum | `Σ [1, 2, 3]` |
 | `Π` | `*/` | Product | `Π [1, 2, 3]` |
 | `⊕` | `++` | Concatenate | `[1,2] ⊕ [3,4]` → `[1,2,3,4]` |
-| `⊗` | `zip` | Zip (pair elements) | `[1,2] ⊗ [3,4]` → `[⟨1,3⟩, ⟨2,4⟩]` |
+| `⊗` | `*:` | Zip (pair elements) | `[1,2] ⊗ [3,4]` → `[⟨1,3⟩, ⟨2,4⟩]` |
 
 ### Function Operations
 
@@ -276,8 +276,8 @@ All bitwise operations are curried functions on integer (`ℤ`) values.
 
 | Unicode | ASCII | Operation | Example |
 |---------|-------|-----------|---------|
-| `▷` | `>>` | Write | `"hello" ▷ "file.txt"` |
-| `◁` | `<<` | Read | `◁ "file.txt"` |
+| `▷` | `>!` | Write | `"hello" ▷ "file.txt"` |
+| `◁` | `<!` | Read (infix; the right operand is ignored) | `"file.txt" ◁ ()`, or `readFile "file.txt"` |
 
 ### Indexing
 

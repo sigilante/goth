@@ -379,7 +379,7 @@ abs(-10)      # Absolute value: 10
 ```
 
 **Unicode:** `▸`  
-**ASCII:** `|>` or `filter`
+**ASCII:** `|>_`
 
 **Zip (pair corresponding elements):**
 ```goth
@@ -447,7 +447,7 @@ h 5
 ```
 
 **Unicode:** `⍀`  
-**ASCII:** `\/` or `scan`
+**ASCII:** `\/`
 
 **Combining operations:**
 ```goth
@@ -1259,7 +1259,7 @@ print("Hello, world!")
 ```
 
 **Unicode:** `▷`
-**ASCII:** `|>`
+**ASCII:** `>!`
 
 **Read bytes from file:**
 ```goth
@@ -1277,7 +1277,7 @@ writeBytes [0, 255] "/tmp/bin" # ASCII fallback
 
 **Read from file:**
 ```goth
-◁ "/tmp/input.txt"
+"/tmp/input.txt" ◁ ()      # infix; ASCII <!. Or: readFile "/tmp/input.txt"
 # Returns: file contents as String
 ```
 

@@ -1,3 +1,5 @@
+> **Historical snapshot (2026-01-23).** This document is out of date. The LLVM/MLIR compiler described here has since been shelved, and the interpreter is the canonical implementation. See the README and CHANGELOG for current status.
+
 # Goth Compiler - Project Status
 
 **Date:** 2026-01-23

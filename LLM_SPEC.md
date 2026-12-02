@@ -56,7 +56,7 @@ Equality:     =  (value)  ≡/==  (structural)  ≣/===  (referential, reserved)
 Logical:      ∧  ∨  ¬            (or &&  ||  !)
 Bitwise:      bitand  bitor  ⊻/bitxor  shl  shr
 Map:          arr ↦ λ→ body      (or arr -: \-> body)
-Filter:       arr ▸ λ→ body      (or arr |> \-> body)
+Filter:       arr ▸ λ→ body      (or arr |>_ \-> body)
 Fold:         ⌿ (λ→ λ→ ₁+₀) 0 arr  (or fold f acc arr)
 Sum:          Σ arr              (or +/ arr)
 Product:      Π arr              (or */ arr)
@@ -255,10 +255,11 @@ Implementation notes:
 |---------|-------|
 | `λ→` | `\->` |
 | `╭─` | `/-` |
-| `╰─` | `\-` |
+| `│` | `|_` |
+| `╰─` | `_/` |
 | `←` | `<-` |
 | `↦` | `-:` |
-| `▸` | `\|>` |
+| `▸` | `\|>_` |
 | `Σ` | `+/` |
 | `Π` | `*/` |
 | `×` | `*` |
