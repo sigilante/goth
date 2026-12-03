@@ -1,0 +1,44 @@
+# A live-updating elapsed-seconds timer that accepts keystrokes without
+# blocking. Demonstrates readKeyTimeout: every second the loop either
+# advances the counter (on timeout) or handles the key the user pressed.
+# Without readKeyTimeout, readKey would block and the timer couldn't tick.
+#
+# Controls: q quits, space pauses/resumes.
+# Example: goth examples/tui/timer.goth
+
+# Key codes
+let keyQuit = 113   # 'q'
+let keySpace = 32
+
+# ANSI control strings
+let home = "\x1b[H"
+let clearAll = "\x1b[2J"
+
+# Render current state on the top line and flush
+# ₀=paused ₁=elapsed
+╭─ render : ℤ → Bool → ()
+╰─ let _ = write home in
+   let _ = write "Elapsed: " in
+   let _ = write (toString ₁) in
+   let _ = write (if ₀ then "s  [paused]  " else "s  [running] ") in
+   let _ = write "(space=pause, q=quit)\x1b[K" in
+   flush ⟨⟩
+
+# Event loop: each tick, either advance time or handle a keypress
+# ₀=paused ₁=elapsed
+╭─ loop : ℤ → Bool → ()
+╰─ let _ = render ₀ ₁ in
+   let r = readKeyTimeout 1000 in
+   # ₀=r ₁=paused ₂=elapsed
+   if r.0 ∧ (r.1 = keyQuit) then ⟨⟩
+   else if r.0 ∧ (r.1 = keySpace) then loop ₂ (¬ ₁)
+   else if ₁ then loop ₂ ₁
+   else loop (₂ + 1) ₁
+
+╭─ main : () → ()
+╰─ let _ = rawModeEnter ⟨⟩ in
+   let _ = write clearAll in
+   let _ = loop 0 ⊥ in
+   let _ = rawModeExit ⟨⟩ in
+   let _ = write "\x1b[2;1H" in
+   print "bye."
